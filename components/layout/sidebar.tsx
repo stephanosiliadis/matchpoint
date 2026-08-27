@@ -12,14 +12,14 @@ export function Sidebar({ playerName }: { playerName: string }) {
   const pathname = usePathname();
 
   return (
-    <aside className="hidden w-64 shrink-0 flex-col bg-atp-navy md:flex">
+    <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 shrink-0 flex-col bg-atp-navy md:flex">
       <div className="flex h-16 items-center border-b border-white/10 px-6">
         <Link href="/">
           <Logo />
         </Link>
       </div>
 
-      <nav className="flex flex-1 flex-col gap-1 px-3 py-4">
+      <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-4">
         {NAV_ITEMS.map((item) => {
           const isActive =
             item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);

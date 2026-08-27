@@ -36,16 +36,20 @@ export function MatchScore({
       {match.sets.map((set, index) => {
         const winner = getSetWinner(set);
         const tiebreakPoints = getTiebreakLoserPoints(set);
+        const playerIsLoser = winner === "opponent";
         return (
           <span key={index} className="inline-flex items-baseline gap-px">
             <span className={cn(winner === "player" ? winnerClass : loserClass)}>
               {set.playerScore}
             </span>
+            {tiebreakPoints !== null && playerIsLoser && (
+              <span className={cn("text-[0.7em]", tiebreakClass)}>({tiebreakPoints})</span>
+            )}
             <span className={dashClass}>-</span>
             <span className={cn(winner === "opponent" ? winnerClass : loserClass)}>
               {set.opponentScore}
             </span>
-            {tiebreakPoints !== null && (
+            {tiebreakPoints !== null && !playerIsLoser && (
               <span className={cn("text-[0.7em]", tiebreakClass)}>({tiebreakPoints})</span>
             )}
           </span>
