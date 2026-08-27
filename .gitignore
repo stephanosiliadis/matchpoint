@@ -40,3 +40,5 @@ next-env.d.ts
 
 # local data store
 /data/*.json
+
+cc.bat
