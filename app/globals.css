@@ -1,26 +1,119 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+/* Self-hosted fonts (avoids external font CDN dependency) */
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/inter/800.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/700.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Primary */
+  --atp-navy: #001e3c;
+  --atp-dark-blue: #003366;
+  --atp-medium-blue: #0052a3;
+  --atp-light-blue: #0077cc;
+
+  /* Neutrals */
+  --pure-white: #ffffff;
+  --off-white: #f5f7fa;
+  --light-gray: #e8ebef;
+  --medium-gray: #9aa3ab;
+  --dark-gray: #4a5568;
+  --charcoal: #2d3748;
+
+  /* Accents */
+  --tennis-ball: #ccff00;
+  --tennis-ball-dark: #a3cc00;
+  --clay-court: #d4763a;
+  --grass-green: #4caf50;
+  --hard-court: #ff6b35;
+
+  /* Semantic */
+  --win: #4caf50;
+  --loss: #e53935;
+  --incomplete: #ffb300;
+
+  --background: var(--off-white);
+  --foreground: var(--charcoal);
+  --card: var(--pure-white);
+  --card-foreground: var(--charcoal);
+  --border: var(--light-gray);
+  --ring: var(--atp-light-blue);
+  --radius: 0.625rem;
 }
 
 @theme inline {
+  --color-atp-navy: var(--atp-navy);
+  --color-atp-dark-blue: var(--atp-dark-blue);
+  --color-atp-medium-blue: var(--atp-medium-blue);
+  --color-atp-light-blue: var(--atp-light-blue);
+
+  --color-off-white: var(--off-white);
+  --color-light-gray: var(--light-gray);
+  --color-medium-gray: var(--medium-gray);
+  --color-dark-gray: var(--dark-gray);
+  --color-charcoal: var(--charcoal);
+
+  --color-tennis-ball: var(--tennis-ball);
+  --color-tennis-ball-dark: var(--tennis-ball-dark);
+  --color-clay-court: var(--clay-court);
+  --color-grass-green: var(--grass-green);
+  --color-hard-court: var(--hard-court);
+
+  --color-win: var(--win);
+  --color-loss: var(--loss);
+  --color-incomplete: var(--incomplete);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+.font-stat {
+  font-family: var(--font-mono), "Fira Code", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--tennis-ball);
+  color: var(--atp-navy);
+}
+
+/* Scrollbar - subtle, professional */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--light-gray);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--medium-gray);
 }
